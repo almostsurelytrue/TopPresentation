@@ -1,0 +1,24 @@
+name: ExampleSnapshotSmoke
+options:
+  deploymentTarget:
+    iOS: '26.0'
+settings:
+  base:
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGNING_ALLOWED: NO
+    SWIFT_VERSION: '6.0'
+targets:
+  ExampleSnapshotSmoke:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.toppresentation.ExampleSnapshotSmoke
+schemes:
+  ExampleSnapshotSmoke:
+    build:
+      targets:
+        ExampleSnapshotSmoke: all
+    test:
+      targets: [ExampleSnapshotSmoke]

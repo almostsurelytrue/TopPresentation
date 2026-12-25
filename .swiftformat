@@ -1,0 +1,42 @@
+# SwiftFormat 0.64.8
+--swift-version 6.4
+--language-mode 6
+
+--computed-var-attributes prev-line
+--func-attributes prev-line
+--header strip
+--ifdef no-indent
+--import-grouping attributes-last,alpha
+--max-width 140
+--semicolons never
+--short-optionals always
+--stored-var-attributes prev-line
+--strip-unused-args closure-only
+--tab-width 4
+--test-case-name-format preserve
+--type-attributes prev-line
+--wrap-arguments before-first
+--wrap-collections before-first
+--wrap-conditions after-first
+--wrap-parameters before-first
+--xcode-indentation enabled
+
+--enable isEmpty,wrapEnumCases
+
+--disable andOperator, \
+    blankLinesAtStartOfScope, \
+    conditionalAssignment, \
+    contentBuilder, \
+    docComments, \
+    environmentEntry, \
+    opaqueGenericParameters, \
+    preferKeyPath, \
+    redundantClosure, \
+    redundantFileprivate, \
+    redundantReturn, \
+    redundantSelf, \
+    redundantType, \
+    repeatedGuard, \
+    strongOutlets, \
+    trailingCommas, \
+    yodaConditions

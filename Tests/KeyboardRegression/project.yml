@@ -1,0 +1,50 @@
+name: KeyboardRegression
+options:
+  deploymentTarget:
+    iOS: '18.0'
+packages:
+  TopPresentation:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGNING_ALLOWED: NO
+    TARGETED_DEVICE_FAMILY: '1,2'
+targets:
+  KeyboardRegressionHost:
+    type: application
+    platform: iOS
+    sources: [Host]
+    dependencies:
+      - package: TopPresentation
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.toppresentation.KeyboardRegressionHost
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+  TopPresentationTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [../TopPresentationTests]
+    dependencies:
+      - target: KeyboardRegressionHost
+      - package: TopPresentation
+  KeyboardRegressionUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: KeyboardRegressionHost
+schemes:
+  KeyboardRegression:
+    build:
+      targets:
+        KeyboardRegressionHost: all
+    test:
+      targets:
+        - TopPresentationTests
+        - KeyboardRegressionUITests
+      environmentVariables:
+        TOPPRESENTATION_HOSTED_TESTS: '1'

@@ -1,0 +1,19 @@
+.DS_Store
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+# Visual Studio Code
+.vscode/
+.vscode-test/
+.history/
+*.code-workspace
+*.vsix
+
+# SwiftFormat caches
+.swiftformat.cache
+.swiftformat-cache
+swiftformat.cache
+swiftformat-*.cache
